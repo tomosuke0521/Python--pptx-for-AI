@@ -14,30 +14,90 @@ class TextRenderer(BaseRenderer):
         element
     ):
 
-        textbox = slide.shapes.add_textbox(
+        try:
 
-            Inches(element["x"]),
-            Inches(element["y"]),
+            # -----------------------------
+            # テキスト取得
+            # -----------------------------
+            text = self.safe_get(
+                element,
+                "text",
+                ""
+            )
 
-            Inches(element["w"]),
-            Inches(element["h"])
 
-        )
+            # -----------------------------
+            # 座標
+            # -----------------------------
+            x = self.safe_get(
+                element,
+                "x",
+                1
+            )
 
-        text_frame = textbox.text_frame
+            y = self.safe_get(
+                element,
+                "y",
+                1
+            )
 
-        paragraph = text_frame.paragraphs[0]
+            w = self.safe_get(
+                element,
+                "w",
+                5
+            )
 
-        run = paragraph.add_run()
+            h = self.safe_get(
+                element,
+                "h",
+                1
+            )
 
-        run.text = element["text"]
 
-        style_name = element.get(
-            "style",
-            "body"
-        )
+            # -----------------------------
+            # テキストボックス作成
+            # -----------------------------
+            textbox = slide.shapes.add_textbox(
 
-        self.apply_font_style(
-            run.font,
-            style_name
-        )
+                Inches(x),
+                Inches(y),
+
+                Inches(w),
+                Inches(h)
+
+            )
+
+
+            # -----------------------------
+            # text_frame
+            # -----------------------------
+            text_frame = textbox.text_frame
+
+            paragraph = text_frame.paragraphs[0]
+
+            run = paragraph.add_run()
+
+            run.text = text
+
+
+            # -----------------------------
+            # style
+            # -----------------------------
+            style_name = self.safe_get(
+                element,
+                "style",
+                "body"
+            )
+
+
+            self.apply_font_style(
+                run.font,
+                style_name
+            )
+
+
+        except Exception as e:
+
+            print(
+                f"[TEXT RENDER ERROR] {e}"
+            )

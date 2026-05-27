@@ -5,25 +5,62 @@ from pptx.dml.color import RGBColor
 class BaseRenderer:
 
 
+    # -----------------------------------
+    # 初期化
+    # -----------------------------------
     def __init__(self, styles):
 
         self.styles = styles
 
 
     # -----------------------------------
-    # HEXカラー → RGBColor変換
+    # 安全取得
+    # keyが無くても落ちない
     # -----------------------------------
-    def hex_to_rgb(self, hex_color):
+    def safe_get(
+        self,
+        data,
+        key,
+        default=None
+    ):
 
-        return RGBColor(
-            int(hex_color[0:2], 16),
-            int(hex_color[2:4], 16),
-            int(hex_color[4:6], 16)
+        return data.get(
+            key,
+            default
         )
 
 
     # -----------------------------------
-    # フォントスタイル適用
+    # HEXカラー → RGB変換
+    # -----------------------------------
+    def hex_to_rgb(
+        self,
+        hex_color
+    ):
+
+        try:
+
+            return RGBColor(
+
+                int(hex_color[0:2], 16),
+
+                int(hex_color[2:4], 16),
+
+                int(hex_color[4:6], 16)
+
+            )
+
+        except Exception:
+
+            return RGBColor(
+                0,
+                0,
+                0
+            )
+
+
+    # -----------------------------------
+    # フォント適用
     # -----------------------------------
     def apply_font_style(
         self,
@@ -36,23 +73,49 @@ class BaseRenderer:
             {}
         )
 
-        font.name = style.get(
-            "font_name",
-            "Yu Gothic"
-        )
 
+        # -----------------------------
+        # フォント名
+        # -----------------------------
+        try:
+
+            font.name = style.get(
+                "font_name",
+                "Arial"
+            )
+
+        except Exception as e:
+
+            print(
+                f"[FONT ERROR] {e}"
+            )
+
+
+        # -----------------------------
+        # サイズ
+        # -----------------------------
         font.size = Pt(
+
             style.get(
                 "font_size",
                 18
             )
+
         )
 
+
+        # -----------------------------
+        # 太字
+        # -----------------------------
         font.bold = style.get(
             "bold",
             False
         )
 
+
+        # -----------------------------
+        # 色
+        # -----------------------------
         color = style.get(
             "color",
             "000000"
