@@ -8,6 +8,20 @@ from .registry import register_renderer
 class TextRenderer(BaseRenderer):
 
 
+    SUPPORTED_KEYS = {
+
+        "text",
+
+        "x",
+        "y",
+
+        "w",
+        "h",
+
+        "style"
+    }
+
+
     def render(
         self,
         slide,
@@ -16,9 +30,11 @@ class TextRenderer(BaseRenderer):
 
         try:
 
-            # -----------------------------
-            # テキスト取得
-            # -----------------------------
+            element = self.filter_element(
+                element
+            )
+
+
             text = self.safe_get(
                 element,
                 "text",
@@ -26,9 +42,6 @@ class TextRenderer(BaseRenderer):
             )
 
 
-            # -----------------------------
-            # 座標
-            # -----------------------------
             x = self.safe_get(
                 element,
                 "x",
@@ -54,9 +67,6 @@ class TextRenderer(BaseRenderer):
             )
 
 
-            # -----------------------------
-            # テキストボックス作成
-            # -----------------------------
             textbox = slide.shapes.add_textbox(
 
                 Inches(x),
@@ -68,21 +78,15 @@ class TextRenderer(BaseRenderer):
             )
 
 
-            # -----------------------------
-            # text_frame
-            # -----------------------------
-            text_frame = textbox.text_frame
+            tf = textbox.text_frame
 
-            paragraph = text_frame.paragraphs[0]
+            p = tf.paragraphs[0]
 
-            run = paragraph.add_run()
+            run = p.add_run()
 
             run.text = text
 
 
-            # -----------------------------
-            # style
-            # -----------------------------
             style_name = self.safe_get(
                 element,
                 "style",
@@ -99,5 +103,5 @@ class TextRenderer(BaseRenderer):
         except Exception as e:
 
             print(
-                f"[TEXT RENDER ERROR] {e}"
+                f"[TEXT ERROR] {e}"
             )

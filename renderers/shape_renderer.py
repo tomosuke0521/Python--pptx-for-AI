@@ -9,10 +9,6 @@ from .registry import register_renderer
 class ShapeRenderer(BaseRenderer):
 
 
-    # -----------------------------------
-    # このRendererが読むkey
-    # それ以外は完全無視
-    # -----------------------------------
     SUPPORTED_KEYS = {
 
         "shape",
@@ -30,28 +26,6 @@ class ShapeRenderer(BaseRenderer):
     }
 
 
-    # -----------------------------------
-    # 必要keyだけ抽出
-    # -----------------------------------
-    def filter_element(
-        self,
-        element
-    ):
-
-        filtered = {}
-
-        for key in self.SUPPORTED_KEYS:
-
-            if key in element:
-
-                filtered[key] = element[key]
-
-        return filtered
-
-
-    # -----------------------------------
-    # render
-    # -----------------------------------
     def render(
         self,
         slide,
@@ -60,31 +34,18 @@ class ShapeRenderer(BaseRenderer):
 
         try:
 
-            # -----------------------------
-            # 対応keyだけ抽出
-            # -----------------------------
             element = self.filter_element(
                 element
             )
 
 
-            # -----------------------------
-            # shape種類
-            # -----------------------------
             shape_name = self.safe_get(
-
                 element,
-
                 "shape",
-
                 "rectangle"
-
             )
 
 
-            # -----------------------------
-            # shape対応表
-            # -----------------------------
             shape_map = {
 
                 "rectangle":
@@ -100,17 +61,11 @@ class ShapeRenderer(BaseRenderer):
 
 
             shape_type = shape_map.get(
-
                 shape_name,
-
                 MSO_AUTO_SHAPE_TYPE.RECTANGLE
-
             )
 
 
-            # -----------------------------
-            # 座標
-            # -----------------------------
             x = self.safe_get(
                 element,
                 "x",
@@ -136,9 +91,6 @@ class ShapeRenderer(BaseRenderer):
             )
 
 
-            # -----------------------------
-            # 図形生成
-            # -----------------------------
             shape = slide.shapes.add_shape(
 
                 shape_type,
@@ -152,18 +104,18 @@ class ShapeRenderer(BaseRenderer):
             )
 
 
-            # -----------------------------
-            # fill_color
-            # -----------------------------
             fill_color = self.safe_get(
-
                 element,
-
                 "fill_color",
-
                 "CCCCCC"
-
             )
+
+            line_color = self.safe_get(
+                element,
+                "line_color",
+                "000000"
+            )
+
 
             shape.fill.solid()
 
@@ -172,19 +124,6 @@ class ShapeRenderer(BaseRenderer):
                     fill_color
                 )
 
-
-            # -----------------------------
-            # line_color
-            # -----------------------------
-            line_color = self.safe_get(
-
-                element,
-
-                "line_color",
-
-                "000000"
-
-            )
 
             shape.line.color.rgb = \
                 self.hex_to_rgb(
@@ -195,5 +134,5 @@ class ShapeRenderer(BaseRenderer):
         except Exception as e:
 
             print(
-                f"[SHAPE RENDER ERROR] {e}"
+                f"[SHAPE ERROR] {e}"
             )

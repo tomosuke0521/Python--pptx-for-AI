@@ -8,6 +8,19 @@ from .registry import register_renderer
 class ImageRenderer(BaseRenderer):
 
 
+    SUPPORTED_KEYS = {
+
+        "path",
+
+        "x",
+        "y",
+
+        "w",
+        "h"
+
+    }
+
+
     def render(
         self,
         slide,
@@ -16,28 +29,22 @@ class ImageRenderer(BaseRenderer):
 
         try:
 
-            # -----------------------------
-            # path取得
-            # -----------------------------
+            element = self.filter_element(
+                element
+            )
+
+
             path = self.safe_get(
                 element,
                 "path"
             )
 
 
-            # path無ければ無視
             if not path:
-
-                print(
-                    "[INFO] image path not found."
-                )
 
                 return
 
 
-            # -----------------------------
-            # 座標
-            # -----------------------------
             x = self.safe_get(
                 element,
                 "x",
@@ -63,9 +70,6 @@ class ImageRenderer(BaseRenderer):
             )
 
 
-            # -----------------------------
-            # 画像追加
-            # -----------------------------
             slide.shapes.add_picture(
 
                 path,
@@ -82,5 +86,5 @@ class ImageRenderer(BaseRenderer):
         except Exception as e:
 
             print(
-                f"[IMAGE RENDER ERROR] {e}"
+                f"[IMAGE ERROR] {e}"
             )

@@ -15,28 +15,20 @@ renderer_dir = "renderers"
 
 for filename in os.listdir(renderer_dir):
 
-    # .pyのみ
     if not filename.endswith(".py"):
         continue
 
-
-    # __init__.py除外
     if filename.startswith("__"):
         continue
 
-
     module_name = filename[:-3]
 
-
-    # 共通ファイル除外
     if module_name in [
         "base_renderer",
         "registry"
     ]:
         continue
 
-
-    # 動的import
     importlib.import_module(
         f"renderers.{module_name}"
     )
@@ -65,7 +57,7 @@ with open(
 
 
 # -----------------------------------
-# style取得
+# style
 # -----------------------------------
 
 styles = theme_data.get(
@@ -75,15 +67,11 @@ styles = theme_data.get(
 
 
 # -----------------------------------
-# PowerPoint作成
+# PowerPoint
 # -----------------------------------
 
 prs = Presentation()
 
-
-# -----------------------------------
-# slide生成
-# -----------------------------------
 
 slides = slides_data.get(
     "slides",
@@ -93,10 +81,6 @@ slides = slides_data.get(
 
 for slide_data in slides:
 
-
-    # -----------------------------
-    # 空白スライド
-    # -----------------------------
     slide_layout = prs.slide_layouts[6]
 
     slide = prs.slides.add_slide(
@@ -104,9 +88,6 @@ for slide_data in slides:
     )
 
 
-    # -----------------------------
-    # elements取得
-    # -----------------------------
     elements = slide_data.get(
         "elements",
         []
@@ -116,37 +97,25 @@ for slide_data in slides:
     for element in elements:
 
 
-        # -----------------------------
-        # type取得
-        # -----------------------------
         element_type = element.get(
             "type"
         )
 
 
-        # type無ければ無視
         if not element_type:
-
-            print(
-                "[INFO] element type not found."
-            )
 
             continue
 
 
-        # -----------------------------
-        # Renderer取得
-        # -----------------------------
         renderer_class = RENDERERS.get(
             element_type
         )
 
 
-        # 未知Renderer
         if not renderer_class:
 
             print(
-                f"[WARNING] Unknown renderer: {element_type}"
+                f"[WARNING] Unknown Renderer: {element_type}"
             )
 
             continue
@@ -154,22 +123,14 @@ for slide_data in slides:
 
         try:
 
-            # -------------------------
-            # Renderer生成
-            # -------------------------
             renderer = renderer_class(
                 styles
             )
 
-
-            # -------------------------
-            # 描画
-            # -------------------------
             renderer.render(
                 slide,
                 element
             )
-
 
         except Exception as e:
 
@@ -182,10 +143,6 @@ for slide_data in slides:
 # 保存
 # -----------------------------------
 
-prs.save(
-    "output.pptx"
-)
+prs.save("output.pptx")
 
-print(
-    "PowerPoint generated."
-)
+print("PowerPoint generated.")

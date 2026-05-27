@@ -5,17 +5,41 @@ from pptx.dml.color import RGBColor
 class BaseRenderer:
 
 
+    SUPPORTED_KEYS = set()
+
+
     # -----------------------------------
-    # 初期化
+    # init
     # -----------------------------------
-    def __init__(self, styles):
+    def __init__(
+        self,
+        styles
+    ):
 
         self.styles = styles
 
 
     # -----------------------------------
+    # 未知key除去
+    # -----------------------------------
+    def filter_element(
+        self,
+        element
+    ):
+
+        filtered = {}
+
+        for key in self.SUPPORTED_KEYS:
+
+            if key in element:
+
+                filtered[key] = element[key]
+
+        return filtered
+
+
+    # -----------------------------------
     # 安全取得
-    # keyが無くても落ちない
     # -----------------------------------
     def safe_get(
         self,
@@ -31,7 +55,7 @@ class BaseRenderer:
 
 
     # -----------------------------------
-    # HEXカラー → RGB変換
+    # HEX -> RGB
     # -----------------------------------
     def hex_to_rgb(
         self,
@@ -60,7 +84,7 @@ class BaseRenderer:
 
 
     # -----------------------------------
-    # フォント適用
+    # font style
     # -----------------------------------
     def apply_font_style(
         self,
@@ -74,9 +98,6 @@ class BaseRenderer:
         )
 
 
-        # -----------------------------
-        # フォント名
-        # -----------------------------
         try:
 
             font.name = style.get(
@@ -84,16 +105,11 @@ class BaseRenderer:
                 "Arial"
             )
 
-        except Exception as e:
+        except Exception:
 
-            print(
-                f"[FONT ERROR] {e}"
-            )
+            pass
 
 
-        # -----------------------------
-        # サイズ
-        # -----------------------------
         font.size = Pt(
 
             style.get(
@@ -104,18 +120,12 @@ class BaseRenderer:
         )
 
 
-        # -----------------------------
-        # 太字
-        # -----------------------------
         font.bold = style.get(
             "bold",
             False
         )
 
 
-        # -----------------------------
-        # 色
-        # -----------------------------
         color = style.get(
             "color",
             "000000"
