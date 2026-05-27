@@ -8,38 +8,38 @@ from renderers.registry import RENDERERS
 
 
 # -----------------------------------
-# Renderer©“®ƒ[ƒh
+# Rendererè‡ªå‹•ãƒ­ãƒ¼ãƒ‰
 # -----------------------------------
 
 renderer_dir = "renderers"
 
 for filename in os.listdir(renderer_dir):
 
-    # .py‚Ì‚İ‘ÎÛ
+    # .pyã®ã¿å¯¾è±¡
     if not filename.endswith(".py"):
         continue
 
-    # __init__.pyœŠO
+    # __init__.pyé™¤å¤–
     if filename.startswith("__"):
         continue
 
     module_name = filename[:-3]
 
-    # ‹¤’Êƒtƒ@ƒCƒ‹œŠO
+    # å…±é€šãƒ•ã‚¡ã‚¤ãƒ«é™¤å¤–
     if module_name in [
         "base_renderer",
         "registry"
     ]:
         continue
 
-    # “®“Iimport
+    # å‹•çš„import
     importlib.import_module(
         f"renderers.{module_name}"
     )
 
 
 # -----------------------------------
-# JSON“Ç‚İ‚İ
+# JSONèª­ã¿è¾¼ã¿
 # -----------------------------------
 
 with open(
@@ -61,7 +61,7 @@ with open(
 
 
 # -----------------------------------
-# styleæ“¾
+# styleå–å¾—
 # -----------------------------------
 
 styles = theme_data.get(
@@ -71,20 +71,20 @@ styles = theme_data.get(
 
 
 # -----------------------------------
-# PowerPoint¶¬
+# PowerPointç”Ÿæˆ
 # -----------------------------------
 
 prs = Presentation()
 
 
 # -----------------------------------
-# ƒXƒ‰ƒCƒhì¬
+# ã‚¹ãƒ©ã‚¤ãƒ‰ä½œæˆ
 # -----------------------------------
 
 for slide_data in slides_data["slides"]:
 
 
-    # ‹ó”’ƒŒƒCƒAƒEƒg
+    # ç©ºç™½ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ
     slide_layout = prs.slide_layouts[6]
 
     slide = prs.slides.add_slide(
@@ -93,7 +93,7 @@ for slide_data in slides_data["slides"]:
 
 
     # -----------------------------------
-    # element•`‰æ
+    # elementæç”»
     # -----------------------------------
     for element in slide_data["elements"]:
 
@@ -129,7 +129,7 @@ for slide_data in slides_data["slides"]:
 
 
 # -----------------------------------
-# •Û‘¶
+# ä¿å­˜
 # -----------------------------------
 
 prs.save("output.pptx")

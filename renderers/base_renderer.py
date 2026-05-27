@@ -11,7 +11,7 @@ class BaseRenderer:
 
 
     # -----------------------------------
-    # HEXƒJƒ‰[ ¨ RGBColor•ÏŠ·
+    # HEXã‚«ãƒ©ãƒ¼ â†’ RGBColorå¤‰æ›
     # -----------------------------------
     def hex_to_rgb(self, hex_color):
 
@@ -23,7 +23,7 @@ class BaseRenderer:
 
 
     # -----------------------------------
-    # ƒtƒHƒ“ƒgƒXƒ^ƒCƒ‹“K—p
+    # ãƒ•ã‚©ãƒ³ãƒˆã‚¹ã‚¿ã‚¤ãƒ«é©ç”¨
     # -----------------------------------
     def apply_font_style(
         self,
@@ -38,7 +38,7 @@ class BaseRenderer:
 
         font.name = style.get(
             "font_name",
-            "Meiryo"
+            "Yu Gothic"
         )
 
         font.size = Pt(

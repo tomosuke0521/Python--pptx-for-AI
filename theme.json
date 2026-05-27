@@ -2,14 +2,14 @@
   "styles": {
 
     "title": {
-      "font_name": "Meiryo",
+      "font_name": "Yu Gothic",
       "font_size": 30,
       "bold": true,
       "color": "000000"
     },
 
     "body": {
-      "font_name": "Meiryo",
+      "font_name": "Yu Gothic",
       "font_size": 18,
       "bold": false,
       "color": "333333"
